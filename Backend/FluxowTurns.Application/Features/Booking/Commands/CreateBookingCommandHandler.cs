@@ -1,0 +1,6 @@
+
+public sealed CreateBookingCommandHandler()
+{
+    
+}
+
