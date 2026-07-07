@@ -2,7 +2,7 @@ using FluxowTurns.Domain.Entities;
 
 namespace FluxowTurns.Application.Contracts.Persistence;
 
-public interface IBookRepository
+public interface IBookingRepository
 {
     Task<Booking?> GetByIdAsync( Guid id, CancellationToken cancellationToken=default); 
 
