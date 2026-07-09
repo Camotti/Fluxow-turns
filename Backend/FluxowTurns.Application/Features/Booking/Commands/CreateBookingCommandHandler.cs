@@ -29,8 +29,8 @@ public sealed class CreateBookingCommandHandler
     {
        var availability= await _availabilityRepository.GetByIdAsync( command.AvailabilityId);
        
-        Console.WriteLine($"IsAuthenticated: {_currentUserService.IsAuthenticated}");
-        Console.WriteLine($"UserId: {_currentUserService.UserId}");
+        // Console.WriteLine($"IsAuthenticated: {_currentUserService.IsAuthenticated}");
+        // Console.WriteLine($"UserId: {_currentUserService.UserId}");
         
         if (availability is null)
         {
@@ -53,7 +53,10 @@ public sealed class CreateBookingCommandHandler
         availability.Id,
         _dateTimeProvider.UtcNow);
 
-        
+        // Domain changes the state 
+        availability.Reserve();
+
+        // persistimos
         await _bookingRepository.AddAsync(booking);
         await _availabilityRepository.UpdateAsync(availability);
 
